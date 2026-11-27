@@ -1,10 +1,6 @@
-- 👋 Hi, I’m Saad Malik
-- 👀 I’m interested in Web Development...
-- 🌱 I’m currently working in Codeigniter 4 with 2 year experience of CI3...
-- 💞️ I’m looking to collaborate on Php Based Projects ...
-- 📫 You can reach me at saadmalik636@gmail.com ...
-
-<!---
-Saadayy/Saadayy is a ✨ special ✨ repository because its `README.md` (this file) appears on your GitHub profile.
-You can click the Preview link to take a look at your changes.
---->
+<a href="https://github.com/Saadayy/Saadayy">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Saadayy/Saadayy/main/dark_mode.svg">
+    <img alt="Saad Malik's GitHub Profile README" src="https://raw.githubusercontent.com/Saadayy/Saadayy/main/light_mode.svg">
+  </picture>
+</a>
