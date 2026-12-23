@@ -560,10 +560,10 @@ def stars_counter(data):
     return total_stars
 
 
-def svg_overwrite(filename, contributions_data, star_data, repo_data, contrib_data, follower_data, loc_data):
+def svg_overwrite(filename, contributions_data, star_data, repo_data, contrib_data, follower_data):
     """
-    Parse SVG files and update elements with my contributions, stars, repositories, and
-    lines written.
+    Parse SVG files and update elements with my contributions, stars, and
+    repositories.
 
     Every field takes its width from layout.py rather than the magic numbers this used to
     carry, so the '|' separators stay on one column no matter how many digits a value grows
@@ -579,8 +579,7 @@ def svg_overwrite(filename, contributions_data, star_data, repo_data, contrib_da
     justify_format(root, 'contrib_data', contrib_data, layout.field_len('Contributed', layout.R))
     justify_format(root, 'contributions_data', contributions_data, layout.field_len('Contributions', layout.L))
     justify_format(root, 'follower_data', follower_data, layout.field_len('Followers', layout.R))
-    justify_format(root, 'loc_data', loc_data[2], layout.field_len('Lines of Code', layout.L))
-    justify_format(root, 'star_data', star_data, layout.field_len('Stars', layout.R))
+    justify_format(root, 'star_data', star_data, layout.field_len('Stars', layout.FULL))
     tree.write(filename, encoding='utf-8', xml_declaration=True)
 
 
@@ -709,8 +708,8 @@ if __name__ == '__main__':
 
     for index in range(len(total_loc)-1): total_loc[index] = '{:,}'.format(total_loc[index]) # format added, deleted, and total LOC
 
-    svg_overwrite('dark_mode.svg', contributions_data, star_data, repo_data, contrib_data, follower_data, total_loc[:-1])
-    svg_overwrite('light_mode.svg', contributions_data, star_data, repo_data, contrib_data, follower_data, total_loc[:-1])
+    svg_overwrite('dark_mode.svg', contributions_data, star_data, repo_data, contrib_data, follower_data)
+    svg_overwrite('light_mode.svg', contributions_data, star_data, repo_data, contrib_data, follower_data)
 
     # move cursor to override 'Calculation times:' with 'Total function time:' and the total function time, then move cursor back
     # Derived from the number of lines formatter() actually printed; the count used to be a

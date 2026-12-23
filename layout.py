@@ -13,6 +13,7 @@ moved the separators out of alignment and only the rendered SVG showed it.
 ROW_WIDTH = 55  # key + dots + value; excludes '. ', ':' and the two spaces around the dots
 L = 32          # left stats column
 R = 23          # right stats column
+FULL = ROW_WIDTH + 3  # single-column stats row; reclaims the ' | ' separator's 3 chars
 assert L + R == ROW_WIDTH, 'columns must fill the row or the | separators drift'
 # Chosen to balance the slack: at these widths the tightest field still gets a 7-dot run, so
 # every value can grow several digits before anything has to be re-laid out.
